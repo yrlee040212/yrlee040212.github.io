@@ -1,0 +1,23 @@
+---
+layout: page
+title_en: Blog
+i18n_title: blog_title
+i18n_lede: blog_lede
+---
+{% if site.posts.size == 0 %}
+<div class="empty"><p>{% include t.html s=site.data.i18n.blog_empty %}</p></div>
+{% else %}
+<nav class="cat-nav" aria-label="Categories">
+  {% for c in site.blog_categories %}{% assign n = site.posts | where: "category", c.key %}{% if n.size > 0 %}<a href="#{{ c.key }}">{% include t.html s=c %} <span>{{ n.size }}</span></a>{% endif %}{% endfor %}
+</nav>
+{% for c in site.blog_categories %}{% assign posts = site.posts | where: "category", c.key %}{% if posts.size > 0 %}
+<section class="block" id="{{ c.key }}">
+  <div class="block-head"><h2>{% include t.html s=c %}</h2></div>
+  <ul class="rows">
+    {% for post in posts %}
+    <li class="row"><span class="row-date">{{ post.date | date: "%Y.%m" }}</span><div class="row-body"><a class="post-link" href="{{ post.url | relative_url }}">{{ post.title }}</a>{% if post.source %}<p class="row-meta">{{ post.source }}</p>{% endif %}{% if post.summary %}<p class="row-sub">{{ post.summary }}</p>{% endif %}</div></li>
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}{% endfor %}
+{% endif %}

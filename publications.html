@@ -1,0 +1,33 @@
+---
+layout: page
+title_en: Publications
+i18n_title: pubs_title
+i18n_lede: pubs_lede
+permalink: /publications/
+---
+{% assign pd = site.data.publications %}
+{% for s in pd.sections %}
+<section class="block">
+  <div class="block-head"><h2>{% include t.html s=s %}</h2></div>
+  <ul class="rows">{% for p in s.items %}{% include pub-item.html p=p %}{% endfor %}</ul>
+</section>
+{% endfor %}
+{% include marks.html %}
+
+<section class="block">
+  <div class="block-head"><h2><span class="en">Patents</span><span class="ko" lang="ko">특허</span></h2></div>
+  <ul class="rows">
+    {% for x in pd.patents %}
+    <li class="row"><span class="row-date">{{ x.date }}</span><div class="row-body"><p class="pub-title"><span class="en">{{ x.en }}</span><span class="ko" lang="ko">{{ x.ko }}</span></p><p class="pub-venue"><span class="en">{{ x.detail_en }}</span><span class="ko" lang="ko">{{ x.detail_ko }}</span></p></div></li>
+    {% endfor %}
+  </ul>
+</section>
+
+<section class="block">
+  <div class="block-head"><h2><span class="en">Software registrations</span><span class="ko" lang="ko">프로그램 저작권 등록</span></h2></div>
+  <ul class="rows">
+    {% for x in pd.software %}
+    <li class="row"><span class="row-date">{{ x.date }}</span><div class="row-body"><p class="pub-title"><span class="en">{{ x.en }}</span><span class="ko" lang="ko">{{ x.ko }}</span></p><p class="pub-venue">{{ x.detail }}</p></div></li>
+    {% endfor %}
+  </ul>
+</section>

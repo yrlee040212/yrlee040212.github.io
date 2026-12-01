@@ -1,0 +1,62 @@
+# 본인 이름(me)은 authors 에 똑같이 적으면 자동으로 밑줄이 그어집니다.
+# mark: "*" 공동 1저자, "‡" 공동 2저자, "†" 교신저자
+me: "Yeryeong Lee"
+
+sections:
+  - key: manuscripts
+    en: "Manuscripts"
+    ko: "심사 중 / 프리프린트"
+    items:
+      - year: 2026
+        title: "MAST: Mask-Guided Attention Control for Training-Free Regional-Multi Style Transfer"
+        authors: ["Dongkyung Kang*", "Jaeyeon Hwang*", "Junseo Park*", "Minji Kang*", "Yeryeong Lee*", "Beomseok Ko", "Hanyoung Roh", "Jeongmin Shin", "Hyeryung Jang†"]
+        venue: "arXiv:2604.12281"
+        selected: true
+        links:
+          - { label: "arXiv", url: "https://arxiv.org/abs/2604.12281" }
+      - year: 2026
+        title: "A study on efficient video diffusion"
+        title_ko: "효율적인 비디오 디퓨전 연구"
+        authors: ["Dongkyung Kang", "Jaeyeon Hwang‡", "Yeryeong Lee‡", "Hyeryung Jang†"]
+        venue: "Under review"
+        venue_ko: "심사 중"
+  - key: international
+    en: "International conference"
+    ko: "국제 학술대회"
+    items:
+      - year: 2025
+        title: "TFSNet: EEG-based Emotion Recognition using Temporal and Frequency-Spatial Feature"
+        authors: ["Yeryeong Lee", "Hyeryung Jang†"]
+        venue: "ICTC 2025, pp. 111–116"
+        badges: ["Best Paper Award", "Poster"]
+        selected: true
+        links:
+          - { label: "Paper", url: "https://ieeexplore.ieee.org/document/11388788" }
+          - { label: "BibTeX", url: "/files/tfsnet.bib" }
+  - key: domestic
+    en: "Domestic conference"
+    ko: "국내 학술대회"
+    items:
+      - year: 2024
+        title: "YOLO 기반 뇌 종양 탐지와 MGMT 프로모터 메틸화 예측에 관한 연구"
+        title_en: "YOLO-based Brain Tumor Detection and MGMT Promoter Methylation Prediction"
+        authors: ["Jeongui Jang", "Yeryeong Lee", "Chaeyeon Kang", "Hyeryung Jang†"]
+        venue: "Korea AI Conference (KICS), 2024"
+        badges: ["Encouragement Award", "Oral"]
+
+patents:
+  - date: "Sep 2026"
+    en: "EEG-based emotion recognition method and device using multi-domain feature fusion"
+    ko: "다중 도메인 특징 융합에 기초한 뇌파 기반 감정 인식 방법 및 그 장치"
+    detail_en: "Korean patent application (pending). Inventors: H. Jang, Y. Lee"
+    detail_ko: "국내 특허 출원 (심사 중). 발명자: 장혜령, 이예령"
+
+software:
+  - date: "Jul 2026"
+    en: "Multi-style image transfer program based on mask-guided attention mass allocation (MAST)"
+    ko: "마스크 유도 어텐션 질량 할당 기반 다중 스타일 이미지 변환 프로그램 (MAST)"
+    detail: "Korea Copyright Commission, C-2026-033132"
+  - date: "Jul 2026"
+    en: "EEG emotion recognition model based on time-frequency-spatial feature fusion (TFSNet)"
+    ko: "시간-주파수-공간 특징 융합 기반 EEG 감정 인식 모델 (TFSNet)"
+    detail: "Korea Copyright Commission, C-2026-033131"

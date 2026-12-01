@@ -1,0 +1,32 @@
+# 화면에 보이는 고정 문구 (영어 / 한국어)
+nav:
+  about:        { en: "about",        ko: "소개" }
+  publications: { en: "publications", ko: "논문" }
+  news:         { en: "news",         ko: "소식" }
+  blog:         { en: "blog",         ko: "블로그" }
+  contact:      { en: "contact",      ko: "연락처" }
+role:           { en: "M.S. Student", ko: "석사과정" }
+affil:          { en: "ION Lab, Dongguk University", ko: "동국대학교 ION 연구실" }
+interests:      { en: "Computer Vision · Generative Models · Medical Data Analysis", ko: "컴퓨터 비전 · 생성 모델 · 의료 데이터 분석" }
+news_h:         { en: "News", ko: "소식" }
+news_all:       { en: "All news", ko: "전체 소식" }
+selected_h:     { en: "Selected publications", ko: "주요 논문" }
+pubs_all:       { en: "All publications", ko: "전체 논문" }
+recent_h:       { en: "Recent writing", ko: "최근 글" }
+posts_all:      { en: "All posts", ko: "전체 글" }
+pubs_title:     { en: "Publications", ko: "논문" }
+pubs_lede:      { en: "Papers, patents, and software. My name is underlined in each author list.", ko: "논문, 특허, 소프트웨어 등록 목록입니다. 저자 목록에서 제 이름에 밑줄을 표시했습니다." }
+news_title:     { en: "News", ko: "소식" }
+blog_title:     { en: "Blog", ko: "블로그" }
+blog_lede:      { en: "Notes on papers I read and the methods I work with.", ko: "읽은 논문과 연구에 쓰는 방법을 정리합니다." }
+blog_empty:     { en: "No posts yet.", ko: "아직 작성한 글이 없습니다." }
+contact_title:  { en: "Contact", ko: "연락처" }
+contact_lede:   { en: "Email is the quickest way to reach me.", ko: "이메일로 연락 주시면 가장 빠르게 답변드립니다." }
+office:         { en: "Office", ko: "연구실" }
+office_addr:    { en: "ION Lab, New Engineering Building, Dongguk University, 30 Pildong-ro 1-gil, Jung-gu, Seoul 04620, Korea", ko: "04620 서울특별시 중구 필동로1길 30, 동국대학교 신공학관 ION 연구실" }
+profiles:       { en: "Profiles", ko: "프로필" }
+older:          { en: "Older", ko: "이전 글" }
+newer:          { en: "Newer", ko: "다음 글" }
+updated:        { en: "Last updated", ko: "최종 수정" }
+notfound:       { en: "This address does not match any page on the site.", ko: "이 주소에 해당하는 페이지가 없습니다." }
+home:           { en: "Go to the home page", ko: "홈으로 이동" }

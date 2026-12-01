@@ -1,0 +1,11 @@
+---
+layout: page
+title_en: News
+i18n_title: news_title
+permalink: /news/
+---
+<ul class="rows rows-top">
+  {% for n in site.data.news %}
+  <li class="row"><span class="row-date">{{ n.date }}</span><div class="row-body"><span class="en">{{ n.en | markdownify | remove: "<p>" | remove: "</p>" }}</span><span class="ko" lang="ko">{{ n.ko | markdownify | remove: "<p>" | remove: "</p>" }}</span></div></li>
+  {% endfor %}
+</ul>

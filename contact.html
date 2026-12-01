@@ -1,0 +1,16 @@
+---
+layout: page
+title_en: Contact
+i18n_title: contact_title
+i18n_lede: contact_lede
+permalink: /contact/
+---
+{% assign a = site.author %}{% assign i = site.data.i18n %}
+<ul class="rows rows-top contact-list">
+  <li class="row"><span class="row-date">Email</span><div class="row-body"><a href="mailto:{{ a.email }}">{{ a.email }}</a></div></li>
+  <li class="row"><span class="row-date">LinkedIn</span><div class="row-body"><a href="{{ a.linkedin }}">linkedin.com/in/yrlee040212</a></div></li>
+  <li class="row"><span class="row-date">Google Scholar</span><div class="row-body"><a href="{{ a.scholar }}">Yeryeong Lee</a></div></li>
+  <li class="row"><span class="row-date">GitHub</span><div class="row-body"><a href="{{ a.github }}">github.com/yrlee040212</a></div></li>
+  <li class="row"><span class="row-date">ORCID</span><div class="row-body"><a href="{{ a.orcid }}">0009-0005-6569-1054</a></div></li>
+  <li class="row"><span class="row-date">{% include t.html s=i.office %}</span><div class="row-body">{% include t.html s=i.office_addr %}</div></li>
+</ul>

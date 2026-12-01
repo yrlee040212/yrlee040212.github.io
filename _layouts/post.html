@@ -1,0 +1,18 @@
+---
+layout: default
+---
+{% assign cat = site.blog_categories | where: "key", page.category | first %}
+<article class="post">
+  <header class="post-head">
+    <p class="post-crumb"><a href="{{ '/blog/' | relative_url }}">{% include t.html s=site.data.i18n.blog_title %}</a>{% if cat %} / {% include t.html s=cat %}{% endif %}</p>
+    <h1 class="post-title">{{ page.title }}</h1>
+    <p class="post-date"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y.%m.%d" }}</time>{% if page.source %} · {{ page.source }}{% endif %}</p>
+  </header>
+  <div class="prose">
+{{ content }}
+  </div>
+  <nav class="post-nav">
+    {% if page.previous %}<a href="{{ page.previous.url | relative_url }}"><span>{% include t.html s=site.data.i18n.older %}</span>{{ page.previous.title }}</a>{% else %}<span></span>{% endif %}
+    {% if page.next %}<a class="next" href="{{ page.next.url | relative_url }}"><span>{% include t.html s=site.data.i18n.newer %}</span>{{ page.next.title }}</a>{% endif %}
+  </nav>
+</article>

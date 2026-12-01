@@ -1,0 +1,21 @@
+{% assign p = include.p %}
+<li class="row{% if include.noyear %} row-noyear{% endif %}">
+  {% unless include.noyear %}<span class="row-date">{{ p.year }}</span>{% endunless %}
+  <div class="row-body">
+    {% if p.title_en %}
+      <p class="pub-title"><span class="en">{{ p.title_en }} <span class="muted">(in Korean)</span></span><span class="ko" lang="ko">{{ p.title }}</span></p>
+    {% elsif p.title_ko %}
+      <p class="pub-title"><span class="en">{{ p.title }}</span><span class="ko" lang="ko">{{ p.title_ko }}</span></p>
+    {% else %}
+      <p class="pub-title">{{ p.title }}</p>
+    {% endif %}
+    <p class="pub-authors">{% include authors.html list=p.authors %}</p>
+    <p class="pub-venue">{% if p.venue_ko %}<span class="en">{{ p.venue }}</span><span class="ko" lang="ko">{{ p.venue_ko }}</span>{% else %}{{ p.venue }}{% endif %}</p>
+    {% if p.badges or p.links %}
+    <div class="pub-meta">
+      {% for b in p.badges %}<span class="tag{% if b contains 'Award' %} tag-award{% endif %}">{{ b }}</span>{% endfor %}
+      {% for l in p.links %}<a class="chip" href="{{ l.url | relative_url }}"{% unless l.url contains "/files/" %} target="_blank" rel="noopener"{% endunless %}>{{ l.label }}</a>{% endfor %}
+    </div>
+    {% endif %}
+  </div>
+</li>

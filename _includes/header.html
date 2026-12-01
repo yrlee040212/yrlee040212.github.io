@@ -1,0 +1,28 @@
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="{{ '/' | relative_url }}">
+      <span class="brand-mark" aria-hidden="true">YR</span>
+      <span class="brand-name">{{ site.author.name_en }}</span>
+    </a>
+    <div class="header-tools">
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" data-set-lang="en">EN</button>
+        <button type="button" data-set-lang="ko">KO</button>
+      </div>
+      <button class="theme-toggle" type="button" aria-label="Switch color theme">
+        <svg class="icon-sun" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.7"/><g stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></g></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M20 14.6A8.2 8.2 0 0 1 9.4 4a8.2 8.2 0 1 0 10.6 10.6Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+    <nav class="site-nav" aria-label="Main">
+      {% for key in site.nav %}
+        {% if key == "about" %}{% assign href = "/" %}{% else %}{% assign href = "/" | append: key | append: "/" %}{% endif %}
+        {% assign active = false %}
+        {% if key == "about" %}{% if page.url == "/" %}{% assign active = true %}{% endif %}
+        {% elsif page.url contains href %}{% assign active = true %}{% endif %}
+        <a href="{{ href | relative_url }}"{% if active %} class="is-active" aria-current="page"{% endif %}>{% assign lbl = site.data.i18n.nav[key] %}{% include t.html s=lbl %}</a>
+      {% endfor %}
+      {% if site.author.cv_pdf != "" %}<a class="nav-cv" href="{{ site.author.cv_pdf | relative_url }}">CV</a>{% endif %}
+    </nav>
+  </div>
+</header>

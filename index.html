@@ -1,0 +1,53 @@
+---
+layout: default
+title_en: About
+---
+{% assign a = site.author %}{% assign i = site.data.i18n %}
+<section class="hero">
+  <div class="hero-text">
+    <h1 class="name">{{ a.name_en }}<span class="name-ko" lang="ko">{{ a.name_ko }}</span></h1>
+    <p class="role">{% include t.html s=i.role %}, <a href="{{ a.lab_url }}">{% include t.html s=i.affil %}</a></p>
+    <p class="interests">{% include t.html s=i.interests %}</p>
+    <ul class="links" aria-label="Profiles">
+      <li><a class="chip" href="mailto:{{ a.email }}">Email</a></li>
+      <li><a class="chip" href="{{ a.scholar }}">Google Scholar</a></li>
+      <li><a class="chip" href="{{ a.github }}">GitHub</a></li>
+      <li><a class="chip" href="{{ a.linkedin }}">LinkedIn</a></li>
+      {% if a.cv_pdf != "" %}<li><a class="chip chip-strong" href="{{ a.cv_pdf | relative_url }}">CV (PDF)</a></li>{% endif %}
+    </ul>
+  </div>
+  <figure class="portrait"><img src="{{ a.photo | relative_url }}" alt="{{ a.name_en }}" width="413" height="531"></figure>
+  <div class="bio">
+    <div class="en">{% capture b %}{% include bio-en.md %}{% endcapture %}{{ b | markdownify }}</div>
+    <div class="ko" lang="ko">{% capture b %}{% include bio-ko.md %}{% endcapture %}{{ b | markdownify }}</div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="block-head"><h2>{% include t.html s=i.news_h %}</h2><a class="more" href="{{ '/news/' | relative_url }}">{% include t.html s=i.news_all %}</a></div>
+  <ul class="rows">
+    {% for n in site.data.news limit: 4 %}
+    <li class="row"><span class="row-date">{{ n.date }}</span><div class="row-body"><span class="en">{{ n.en | markdownify | remove: "<p>" | remove: "</p>" }}</span><span class="ko" lang="ko">{{ n.ko | markdownify | remove: "<p>" | remove: "</p>" }}</span></div></li>
+    {% endfor %}
+  </ul>
+</section>
+
+<section class="block">
+  <div class="block-head"><h2>{% include t.html s=i.selected_h %}</h2><a class="more" href="{{ '/publications/' | relative_url }}">{% include t.html s=i.pubs_all %}</a></div>
+  <ul class="rows">
+    {% for s in site.data.publications.sections %}{% for p in s.items %}{% if p.selected %}{% include pub-item.html p=p %}{% endif %}{% endfor %}{% endfor %}
+  </ul>
+  {% include marks.html %}
+</section>
+
+{% assign recent = site.posts | slice: 0, 3 %}
+{% if recent.size > 0 %}
+<section class="block">
+  <div class="block-head"><h2>{% include t.html s=i.recent_h %}</h2><a class="more" href="{{ '/blog/' | relative_url }}">{% include t.html s=i.posts_all %}</a></div>
+  <ul class="rows">
+    {% for post in recent %}
+    <li class="row"><span class="row-date">{{ post.date | date: "%b %Y" }}</span><div class="row-body"><a class="post-link" href="{{ post.url | relative_url }}">{{ post.title }}</a>{% if post.summary %}<p class="row-sub">{{ post.summary }}</p>{% endif %}</div></li>
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}

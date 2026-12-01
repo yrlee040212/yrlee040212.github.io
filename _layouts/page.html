@@ -1,0 +1,8 @@
+---
+layout: default
+---
+<header class="page-head">
+  <h1 class="page-title">{% if page.i18n_title %}{% assign pt = site.data.i18n[page.i18n_title] %}{% include t.html s=pt %}{% else %}{{ page.title_en }}{% endif %}</h1>
+  {% if page.i18n_lede %}<p class="page-lede">{% assign pl = site.data.i18n[page.i18n_lede] %}{% include t.html s=pl %}</p>{% endif %}
+</header>
+{{ content }}
